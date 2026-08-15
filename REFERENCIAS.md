@@ -1,0 +1,8 @@
+
+[1] A. S. Tanenbaum and D. J. Wetherall, *Computer Networks*, 5th ed. Upper Saddle River, NJ, USA: Pearson, 2010. Este texto fundamental fue consultado para comprender los principios teóricos del modelo de interconexión de sistemas abiertos (OSI), la arquitectura en capas y los mecanismos de encapsulación de datos utilizados durante las pruebas de simulación de tráfico en la red.
+
+[2] J. F. Kurose and K. W. Ross, *Computer Networking: A Top-Down Approach*, 7th ed. Boston, MA, USA: Pearson, 2017. Esta obra sirvió como referencia metodológica principal para el análisis del direccionamiento IP, el funcionamiento de los protocolos de capa de red y transporte, y la gestión de servicios distribuidos como DNS y DHCP implementados en la topología.
+
+[3] Cisco Systems, *IP Addressing: ARP Configuration Guide, Cisco IOS Release 12.4*, Cisco Documentation, 2011. [Online]. Available: [https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_arp/configuration/12-4/arp-12-4-book/arp-config-arp.html](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_arp/configuration/12-4/arp-12-4-book/arp-config-arp.html). Documentación técnica oficial utilizada para analizar el comportamiento y la resolución del protocolo de resolución de direcciones (ARP) durante la validación inicial de la conectividad mediante comandos ping.
+
+[4] Anthropic, *Claude: Conversational AI Assistant*, Model version 3.5 Sonnet, 2026. Herramienta de inteligencia artificial avanzada utilizada como apoyo en la estructuración conceptual, la redacción técnica, la organización modular de los apartados del informe y la síntesis de los resultados obtenidos en la plataforma de simulación.
