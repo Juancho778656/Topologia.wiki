@@ -1,71 +1,93 @@
-En este primer acercamiento, nuestro equipo buscó entender en profundidad qué elementos necesitamos para poder realizar la comunicación entre redes, abarcando tanto el entorno residencial como el de un servidor centralizado.
+Para dar inicio a este apartado, analizamos la forma más adecuada de realizar las conexiones físicas utilizando los componentes seleccionados en la fase previa. Aunque teníamos claridad sobre las uniones principales, evaluamos las directrices necesarias para estructurar el direccionamiento en Cisco Packet Tracer sin requerir configuraciones complejas de consola.
 
-Nuestra aproximación inicial consistió en analizar cómo está estructurada una red de tipo LAN (enfocada en un entorno doméstico o SOHO) frente a una red de tipo empresarial o de servidores. A partir de lo aprendido en nuestras clases y en el curso de Cisco Packet Tracer, identificamos los requerimientos iniciales del problema enfocándonos exclusivamente en el diseño lógico y la selección de componentes físicos elementales:
+## Proceso de Cableado y Topología
+En esta etapa conectamos los dispositivos de acuerdo con la distribución de red establecida para el laboratorio.
 
-1.Router
+<img width="1089" height="547" alt="image" src="https://github.com/user-attachments/assets/867f1ebb-6864-4e07-bcd8-916e7c66707b" />
 
-2.Switch
+## Pasos de conexión:
+Enlace WAN: Conectamos mediante un cable serial los routers principales con el objeto de nube central (Cloud-PT), simulando los enlaces de larga distancia provistos por un operador de red.
 
-3.Punto de acceso (Access Point)
+Redes Locales (LAN):
 
-Estos tres elementos nos ayudan a conectar los dispositivos de la red y a comprender el flujo y manejo de datos bajo los modelos de referencia OSI y TCP/IP. Durante el análisis, destacamos la importancia de tres capas fundamentales:
+Conectamos los routers con los respectivos switches locales utilizando cables de cobre directos.
 
-* Capa 3 (Capa de Red - Direcciones Lógicas): Es la base del enrutamiento y del flujo de datos. Aquí se gestionan las direcciones IP de origen y destino para permitir la comunicación entre diferentes subredes.
+Vinculamos los servidores, el punto de access point y los equipos terminales a sus switches correspondientes mediante cableado estructurado convencional.
 
-* Capa 2 (Capa de Enlace de Datos - Direcciones Físicas): Es donde se incorporan las direcciones MAC para identificar de manera única el hardware de cada dispositivo, facilitando la transmisión de tramas locales y el control de acceso al medio.
+## Configuración de Capa 3 y Direccionamiento Lógico
+Una vez establecida la conectividad física, procedimos a configurar el direccionamiento IP de las redes extremas:
 
-* Capa 1 (Capa Física): Representa las señales eléctricas, ópticas o inalámbricas por las cuales viajan los bits de información a través del medio de transmisión físico.
+Red Doméstica (Familia): Subred 192.168.1.0 (Puerta de enlace predeterminada en el router: 192.168.1.1).
 
-Una vez encontrados los datos clave, procedimos a incorporar cada componente en nuestra hoja de trabajo de Packet Tracer, identificando factores como computadoras de escritorio, computadoras portátiles, dispositivos móviles y servidores.
+Red de Servidores: Subred 200.100.50.0 (Puerta de enlace predeterminada en el router: 200.100.50.1).
 
+## Implementación de Servicios (DNS y DHCP)
+Para optimizar la gestión del tráfico y evitar comandos complejos de consola, estructuramos servicios gráficos dedicados:
 
-# Acta 1: Definición
+Servidor DNS: Configurado en la red de servidores para traducir el dominio principal a la dirección IP del servidor web correspondiente.
 
-Acta 1: Definición
-Fecha: 4 de agosto de 2026
+🖼️ [Espacio para insertar la captura de pantalla de la configuración del servicio DNS en el servidor]
 
-Lugar: Campus central, Universidad de la Sabana
+Servidor DHCP: Implementado en la red local para automatizar la entrega de direcciones IP a los dispositivos cableados e inalámbricos.
 
-Personas implicadas:
+🖼️ [Espacio para insertar la captura de pantalla de la configuración de parámetros DHCP (Pool, máscara, gateway y DNS)]
 
-Juan David Gualteros Plazas
+Adicionalmente, se configuró el comportamiento interno de la nube para interconectar los puertos seriales y se establecieron las rutas estáticas y por defecto en los routers para garantizar que los paquetes de datos alcancen su destino correctamente.
 
-Camal Rafael Redondo Nessi
+🖼️ [Espacio para insertar la captura de pantalla de la configuración de la nube (Frame Relay / Puertos Seriales)]
 
-Ethian Daniel White Ortiz
+# Acta 2: Implementación y Configuración
+* Fecha: 11 de agosto de 2026
+
+* Lugar: Campus central, Universidad de la Sabana
+
+* Personas implicadas:
+
+> 1. Juan David Gualteros Plazas
+
+> 2. Camal Rafael Redondo Nessi
+
+> 3. Ethian Daniel White Ortiz
 
 ## Objetivo del día
-Identificar los componentes base de cada red, teniendo en cuenta su topología, arquitectura y peticiones específicas para el diseño de la red en este escenario.
 
-## Registro de actividades
-Adquiriendo conocimientos: Se avanzó primordialmente con el uso de Cisco Packet Tracer para identificar y comprender qué factores y funcionalidades nos brinda la aplicación.
+Realizar la conexión física de los dispositivos, configurar el direccionamiento IP en Capa 3 y levantar los servicios necesarios (Nube, DNS, DHCP) para permitir la comunicación bidireccional entre ambas redes.
 
-Hora: 9:00 AM - 11:00 AM
+Registro de actividades
+1. Cableado de componentes: Integración de la topología utilizando enlaces seriales para la WAN y cableado de cobre directo para los segmentos LAN.
 
-Estado: Finalizado
+* Hora: 6:00 PM - 6:40 PM
 
-## Maquetación y familiarización:
-En esta actividad implementamos nuestros conocimientos en la aplicación, investigando en profundidad sobre los tipos de redes SOHO y empresariales y cómo se diferencian.
+* Estado: Finalizado
 
-Hora: 11:00 AM - 12:00 PM y 2:00 PM - 3:00 PM
+2. Asignación de IPs y despliegue de servidores: Configuración de las direcciones en routers y habilitación de los servidores web, DNS y DHCP para automatizar la red local.
 
-Estado: Finalizado
+* Hora: 7:00 PM - 8:10 PM
+
+* Estado: Finalizado
+
+3. Configuración de Nube y Rutas: Ajuste del encapsulamiento y las rutas estáticas necesarias en los routers para el reenvío correcto de paquetes.
+
+* Hora: 8:50 PM - 9:30 PM
+
+* Estado: Finalizado
 
 ## Decisiones tomadas
-Decisión 1: Separación de estructura de redes.
 
-## Justificación: Esto se implementó no solo por temas de estética sino también por organización y compresión lógica de la distribución de cada red.
+* Decisión 1: Uso de servidores gráficos para DHCP y DNS, y configuración de encapsulamiento en la nube.
 
-Aprobado por: Juan David Gualteros Plazas, Camal Rafael Redondo Nessi y Ethian Daniel White Ortiz.
+* Justificación: Simplificar la gestión inicial de servicios mediante interfaces gráficas y asegurar la correcta transmisión de datos a través de la simulación de Internet.
+
+* Aprobado por: Juan David Gualteros Plazas, Camal Rafael Redondo Nessi y Ethian Daniel White Ortiz.
 
 ## Novedades
-Novedad 1: Teníamos dudas frente a la profundización de la definición y caracterización de cada tipo de red y sus posibles protocolos a utilizar.
 
-Solución: Investigación profunda vía web y repaso general de las lecturas y apuntes de clase.
+* Novedad 1: Dificultad inicial al modificar la encapsulación de los puertos seriales desde el entorno gráfico de la nube en Packet Tracer.
+
+> Solución: Uso complementario de la interfaz de línea de comandos (CLI) del router aplicando el comando de encapsulamiento correspondiente.
 
 ## Pendientes
-1. Cableado de los componentes físicos.
 
-2. Configuración lógica de redes (Direccionamiento IP).
+1. Pruebas finales de conectividad mediante comandos de diagnóstico (ping y pruebas de navegación).
 
-3. Pruebas de funcionalidad y conectividad.
+2. Verificación y consolidación de la documentación técnica del laboratorio.![alt](url)
